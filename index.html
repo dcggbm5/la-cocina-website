@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Cocina — Round Rock, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paprika: #B23A1E;
+    --paprika-deep: #8C2C15;
+    --basil: #3C5B3A;
+    --basil-deep: #2A4028;
+    --parchment: #F2E9D8;
+    --ink: #241A14;
+    --gold: #C9A227;
+    --seam-width: 3px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .script{
+    font-family: 'Caveat', cursive;
+    font-weight: 600;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 100;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding: 18px 6vw;
+    background: rgba(36,26,20,0.92);
+    backdrop-filter: blur(6px);
+  }
+  nav .brand{
+    color: var(--parchment);
+    font-family:'Fraunces', serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+  }
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap: 32px;
+  }
+  nav a{
+    color: var(--parchment);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+  nav a:hover{ opacity: 1; color: var(--gold); }
+  nav a:focus-visible, button:focus-visible, .btn:focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* ---------- HERO : the seam ---------- */
+  .hero{
+    position: relative;
+    min-height: 100vh;
+    display:flex;
+  }
+  .hero-half{
+    flex: 1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position: relative;
+    overflow:hidden;
+  }
+  .hero-half.mx{
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,0.06), transparent 40%),
+      linear-gradient(160deg, var(--paprika) 0%, var(--paprika-deep) 100%);
+  }
+  .hero-half.it{
+    background:
+      radial-gradient(circle at 70% 80%, rgba(255,255,255,0.06), transparent 40%),
+      linear-gradient(200deg, var(--basil) 0%, var(--basil-deep) 100%);
+  }
+  .hero-label{
+    position:absolute;
+    font-family:'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(2.5rem, 9vw, 6rem);
+    color: rgba(255,255,255,0.14);
+    white-space:nowrap;
+    user-select:none;
+  }
+  .hero-half.mx .hero-label{ right: -6%; }
+  .hero-half.it .hero-label{ left: -6%; }
+
+  .hero-center{
+    position:absolute;
+    top:0; bottom:0; left:50%;
+    width: 0;
+    transform: translateX(-50%);
+    z-index: 5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .seam-line{
+    position:absolute;
+    top:0; bottom:0; left:0;
+    width: var(--seam-width);
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--gold) 0px, var(--gold) 10px,
+      transparent 10px, transparent 20px
+    );
+    opacity: 0.85;
+  }
+  .hero-content{
+    text-align:center;
+    color: var(--parchment);
+    padding: 0 24px;
+    max-width: 90vw;
+  }
+  .hero-eyebrow{
+    font-size: 0.78rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 18px;
+  }
+  .hero-title{
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    line-height: 0.95;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.35);
+  }
+  .hero-sub{
+    margin-top: 22px;
+    font-family:'Caveat', cursive;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--gold);
+  }
+  .hero-cta{
+    margin-top: 40px;
+    display:flex;
+    gap: 18px;
+    justify-content:center;
+    flex-wrap: wrap;
+  }
+  .btn{
+    display:inline-block;
+    padding: 14px 30px;
+    border: 1.5px solid var(--parchment);
+    border-radius: 2px;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+  }
+  .btn.solid{
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .btn.solid:hover{ background: transparent; color: var(--gold); }
+  .btn:not(.solid):hover{ background: rgba(255,255,255,0.12); }
+
+  .scroll-hint{
+    position:absolute;
+    bottom: 30px; left:50%;
+    transform: translateX(-50%);
+    color: var(--parchment);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform:uppercase;
+    opacity: 0.7;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap: 8px;
+  }
+  .scroll-hint::after{
+    content:"";
+    width:1px; height: 30px;
+    background: var(--parchment);
+    animation: pulseDown 1.8s infinite;
+  }
+  @keyframes pulseDown{
+    0%{ transform: scaleY(0); transform-origin: top; opacity: 0;}
+    50%{ transform: scaleY(1); transform-origin: top; opacity:1;}
+    100%{ transform: scaleY(0); transform-origin: bottom; opacity:0;}
+  }
+
+  /* ---------- STORY ---------- */
+  .story{
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 130px 24px;
+    text-align:center;
+  }
+  .story .eyebrow{
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform:uppercase;
+    color: var(--paprika-deep);
+    margin-bottom: 20px;
+  }
+  .story h2{
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 28px;
+  }
+  .story p{
+    font-size: 1.05rem;
+    color: rgba(36,26,20,0.8);
+    max-width: 620px;
+    margin: 0 auto 18px;
+  }
+  .story .sign{
+    margin-top: 30px;
+    font-family:'Caveat', cursive;
+    font-size: 1.8rem;
+    color: var(--basil-deep);
+  }
+
+  /* ---------- MENU : split columns, seam persists ---------- */
+  .menu-section{
+    position: relative;
+    background: var(--ink);
+    padding: 110px 6vw 90px;
+  }
+  .menu-header{
+    text-align:center;
+    margin-bottom: 70px;
+  }
+  .menu-header .eyebrow{
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform:uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .menu-header h2{
+    color: var(--parchment);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+  }
+  .menu-grid{
+    display:flex;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .menu-col{
+    flex:1;
+    padding: 0 40px;
+  }
+  .menu-col.mx{ border-right: var(--seam-width) dashed rgba(201,162,39,0.35); }
+  .menu-col h3{
+    color: var(--paprika);
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .menu-col.it h3{ color: #7FA378; }
+  .dish{
+    margin-bottom: 26px;
+  }
+  .dish-name{
+    color: var(--parchment);
+    font-family:'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .dish-desc{
+    color: rgba(242,233,216,0.62);
+    font-size: 0.9rem;
+  }
+
+  /* fusion callout - where the seam blends */
+  .fusion{
+    max-width: 720px;
+    margin: 90px auto 0;
+    padding: 40px 44px;
+    text-align:center;
+    border-radius: 4px;
+    position:relative;
+    background: linear-gradient(120deg, var(--paprika-deep) 0%, var(--gold) 50%, var(--basil-deep) 100%);
+  }
+  .fusion-inner{
+    background: var(--ink);
+    border-radius: 2px;
+    padding: 36px 30px;
+  }
+  .fusion .eyebrow{
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .fusion h3{
+    color: var(--parchment);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+  .fusion p{
+    color: rgba(242,233,216,0.7);
+    font-size: 0.95rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ---------- GALLERY STRIP ---------- */
+  .strip{
+    display:flex;
+    justify-content:center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 80px 6vw;
+    background: var(--parchment);
+  }
+  .strip-item{
+    flex: 1 1 220px;
+    max-width: 280px;
+    text-align:center;
+    padding: 30px 20px;
+  }
+  .strip-item .num{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 2.2rem;
+    color: var(--paprika);
+    display:block;
+    margin-bottom: 10px;
+  }
+  .strip-item h4{
+    font-family:'Fraunces', serif;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .strip-item p{
+    font-size: 0.9rem;
+    color: rgba(36,26,20,0.7);
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{
+    background: var(--basil-deep);
+    padding: 100px 6vw;
+    text-align:center;
+    color: var(--parchment);
+  }
+  .reviews .eyebrow{
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform:uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .reviews h2{
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    margin-bottom: 50px;
+  }
+  .review-grid{
+    display:flex;
+    gap: 30px;
+    justify-content:center;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .review-card{
+    flex: 1 1 260px;
+    max-width: 300px;
+    background: rgba(242,233,216,0.06);
+    border: 1px solid rgba(242,233,216,0.14);
+    border-radius: 3px;
+    padding: 28px 24px;
+    text-align:left;
+  }
+  .stars{ color: var(--gold); margin-bottom: 14px; letter-spacing: 2px; }
+  .review-card p{
+    font-size: 0.92rem;
+    color: rgba(242,233,216,0.85);
+    margin-bottom: 14px;
+  }
+  .review-card .who{
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ---------- VISIT / CONTACT ---------- */
+  .visit{
+    padding: 110px 6vw 60px;
+    text-align:center;
+  }
+  .visit .eyebrow{
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform:uppercase;
+    color: var(--paprika-deep);
+    margin-bottom: 20px;
+  }
+  .visit h2{
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 50px;
+  }
+  .visit-grid{
+    display:flex;
+    justify-content:center;
+    gap: 60px;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto 50px;
+  }
+  .visit-block h4{
+    font-family:'Fraunces', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--basil-deep);
+    margin-bottom: 12px;
+  }
+  .visit-block p{
+    font-size: 1rem;
+    color: rgba(36,26,20,0.85);
+    line-height: 1.7;
+  }
+  .visit-block a{
+    color: var(--paprika-deep);
+    font-weight: 600;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .map-embed{
+    max-width: 900px;
+    margin: 0 auto 90px;
+    border: 6px solid var(--ink);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 16/6;
+  }
+  .map-embed iframe{
+    width:100%; height:100%; border:0; display:block;
+  }
+
+  footer{
+    background: var(--ink);
+    color: rgba(242,233,216,0.55);
+    text-align:center;
+    padding: 40px 24px;
+    font-size: 0.82rem;
+  }
+  footer .brand{
+    font-family:'Fraunces', serif;
+    color: var(--parchment);
+    font-size: 1rem;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 760px){
+    nav ul{ gap: 16px; }
+    nav a{ font-size: 0.7rem; }
+    .hero{ flex-direction: column; }
+    .hero-half{ min-height: 50vh; }
+    .hero-half .hero-label{ font-size: 2.2rem; }
+    .hero-half.mx .hero-label{ right: 4%; top: 6%; }
+    .hero-half.it .hero-label{ left: 4%; bottom: 6%; }
+    .hero-center{ display:none; }
+    .menu-grid{ flex-direction: column; gap: 50px; }
+    .menu-col.mx{ border-right:none; border-bottom: var(--seam-width) dashed rgba(201,162,39,0.35); padding-bottom: 40px; }
+    .visit-grid{ gap: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">La Cocina</div>
+  <ul>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-half mx">
+    <span class="hero-label">MÉXICO</span>
+  </div>
+  <div class="hero-half it">
+    <span class="hero-label">ITALIA</span>
+  </div>
+
+  <div class="hero-center">
+    <div class="seam-line"></div>
+  </div>
+
+  <div class="hero-center" style="width:100%;">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Round Rock, Texas · Since 2007</div>
+      <h1 class="hero-title display">LA&nbsp;COCINA</h1>
+      <div class="hero-sub">two kitchens, one table</div>
+      <div class="hero-cta">
+        <a class="btn solid" href="#menu">See the Menu</a>
+        <a class="btn" href="tel:+15127161703">Call to Reserve</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="eyebrow">The Family</div>
+  <h2 class="display">A marriage of two kitchens</h2>
+  <p>Ismael and Amelia Diaz came to Round Rock by way of Mexico and California, where Ismael spent years cooking in a high-end Italian kitchen. In 2007 they opened La Cocina to hold both traditions at once — not blended into one cuisine, but served side by side, each true to itself.</p>
+  <p>Today their daughter Lissette helps run the dining room, carrying on a table where a plate of carnitas and a plate of lasagna are equally at home.</p>
+  <div class="sign">— the Diaz family</div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div class="eyebrow">On the Table</div>
+    <h2 class="display">The Menu</h2>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-col mx">
+      <h3>Cocina Mexicana</h3>
+      <div class="dish">
+        <div class="dish-name">Carnitas</div>
+        <div class="dish-desc">Slow-cooked pork, seasoned in the style of Irapuato, Guanajuato — a house specialty guests drive back for.</div>
+      </div>
+      <div class="dish">
+        <div class="dish-name">Quesadilla al Pastor</div>
+        <div class="dish-desc">A favorite starter, griddled to order and served with fresh salsa.</div>
+      </div>
+      <div class="dish">
+        <div class="dish-name">Macho Burrito</div>
+        <div class="dish-desc">Beef or chicken, wrapped generously, served with Spanish rice and lightly fried beans.</div>
+      </div>
+      <div class="dish">
+        <div class="dish-name">Red Enchiladas</div>
+        <div class="dish-desc">A long-standing table favorite, finished in a house-made red sauce.</div>
+      </div>
+      <div class="dish">
+        <div class="dish-name">Chips &amp; Salsa Picante</div>
+        <div class="dish-desc">Totopos fried in-house, salsa with real heat.</div>
+      </div>
+    </div>
+
+    <div class="menu-col it">
+      <h3>Cucina Italiana</h3>
+      <div class="dish">
+        <div class="dish-name">Meat Lasagna</div>
+        <div class="dish-desc">Layered and baked the traditional way — regulars call it the best in town.</div>
+      </div>
+      <div class="dish">
+        <div class="dish-name">Grandma's Pasta</div>
+        <div class="dish-desc">A comfort-food classic, finished in the kitchen's homemade marinara.</div>
+      </div>
+      <div class="dish">
+        <div class="dish-name">Green Pork</div>
+        <div class="dish-desc">A slow-braised plate that bridges the two menus in flavor if not in name.</div>
+      </div>
+      <div class="dish">
+        <div class="dish-name">Kids' Pasta</div>
+        <div class="dish-desc">Butter or marinara, for the under-10 crowd — comes with a drink.</div>
+      </div>
+      <div class="dish">
+        <div class="dish-name">Full Bar &amp; Margaritas</div>
+        <div class="dish-desc">A proper bar program alongside the kitchen — ask about the daily specials.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fusion">
+    <div class="fusion-inner">
+      <div class="eyebrow">Where the Seam Meets</div>
+      <h3 class="display">The Italian Enchilada</h3>
+      <p>A handmade crepe wrapped around ricotta cheese, drenched in marinara — the one dish on the menu that lets both kitchens sign their name.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<section class="strip">
+  <div class="strip-item">
+    <span class="num">L</span>
+    <h4>Daily Lunch Specials</h4>
+    <p>Weekday specials from both sides of the menu, priced for a quick sit-down.</p>
+  </div>
+  <div class="strip-item">
+    <span class="num">T</span>
+    <h4>Takeout Available</h4>
+    <p>Call ahead and it's ready when you walk in.</p>
+  </div>
+  <div class="strip-item">
+    <span class="num">K</span>
+    <h4>Kids Menu</h4>
+    <p>Smaller plates, smaller prices, same two kitchens.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="eyebrow">Word of Mouth</div>
+  <h2 class="display">What the neighborhood says</h2>
+  <div class="review-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>Regulars single out the carnitas as some of the most authentic in the area, seasoned and cooked just right.</p>
+      <div class="who">Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>A go-to spot for the quiet, dark atmosphere and a menu that stays strong no matter which side you order from.</p>
+      <div class="who">Tripadvisor</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p>Diners describe it as an unassuming Tex-Mex storefront that opens into a warm, family-run dining room with real range on the menu.</p>
+      <div class="who">Local Guide</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="eyebrow">Come By</div>
+  <h2 class="display">Visit La Cocina</h2>
+  <div class="visit-grid">
+    <div class="visit-block">
+      <h4>Address</h4>
+      <p>602 E McNeil Rd, Suite 112<br>Round Rock, TX 78681</p>
+    </div>
+    <div class="visit-block">
+      <h4>Hours</h4>
+      <p>Lunch 11:00 AM – 2:30 PM<br>Dinner 5:00 PM – 9:00 PM<br><em>Hours vary by day — call to confirm.</em></p>
+    </div>
+    <div class="visit-block">
+      <h4>Reach Us</h4>
+      <p><a href="tel:+15127161703">(512) 716-1703</a><br>Takeout &amp; reservations by phone</p>
+    </div>
+  </div>
+  <div class="map-embed">
+    <iframe src="https://www.google.com/maps?q=602+E+McNeil+Rd+Suite+112+Round+Rock+TX+78681&output=embed" loading="lazy" title="Map to La Cocina"></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">La Cocina</div>
+  <div>602 E McNeil Rd, Suite 112 · Round Rock, TX 78681 · (512) 716-1703</div>
+</footer>
+
+</body>
+</html>
